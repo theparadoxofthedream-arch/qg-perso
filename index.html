@@ -404,6 +404,7 @@ button,.nav-item,.tab{-webkit-user-select:none;user-select:none}
   .wk-range{display:none}
   .seg .btn{margin-left:auto}
 
+  .goals-grid{grid-template-columns:1fr}
   .goalfull{padding:16px 15px 14px}
   .step{padding:10px 0;gap:11px;font-size:14.5px}
   .step .tick{width:24px;height:24px}
@@ -1017,6 +1018,7 @@ function startClean(){ S=fresh(); save(); closeModal(); render(); toast('C\'est 
 
 /* ===================== rendu ===================== */
 function render(){
+ var _sx=0,_sy=0; try{_sx=window.pageXOffset||0; _sy=window.pageYOffset||0}catch(e){}
  var v=$('#view');
  if(view==='today') v.innerHTML=viewToday();
  else if(view==='week') v.innerHTML=viewWeek();
@@ -1024,6 +1026,7 @@ function render(){
  else if(view==='habits') v.innerHTML=viewHabits();
  else if(view==='notes') v.innerHTML=viewNotes();
  else if(view==='settings') v.innerHTML=viewSettings();
+ try{ if(window.pageYOffset!==_sy) window.scrollTo(_sx,_sy); }catch(e){}
  renderShell(); paintTimer();
  if(view==='week' && selDate){ var s=$('.wkc.sel'); if(s&&s.scrollIntoView){ try{s.scrollIntoView({inline:'center',block:'nearest'})}catch(e){} } selDate=null; }
  if(view==='goals' && focusGoal){ var g=document.getElementById('g-'+focusGoal); if(g&&g.scrollIntoView){ try{g.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){} } focusGoal=null; }
