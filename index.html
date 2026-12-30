@@ -10,6 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QG">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffd27d'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%231b1305'%3EQG%3C/text%3E%3C/svg%3E">
 <style>/* ================= QG — quartier général ================= */
 *,*::before,*::after{box-sizing:border-box}
@@ -815,6 +817,7 @@ function viewSettings(){
  +'<button type="button" class="btn ghost" data-act="wipe">Tout effacer</button></div>'
  +'<input type="file" id="importfile" accept="application/json,.json" hidden>'
  +'<p class="hint">Le fichier exporté te permet de retrouver ton QG sur un autre appareil.</p></section>'
+ +'<section class="glass"><h2>Sur le téléphone</h2><p>Dans Chrome ou Samsung Internet : menu → « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ». Une fois ouverte avec du réseau, la page se relance même sans connexion.</p></section>'
  +'<section class="glass"><h2>Ambiance</h2><p>Le petit carillon qui annonce la fin d\'une session de concentration.</p>'
  +'<div class="row"><button type="button" class="btn" data-act="sound">Son : '+(S.prefs.sound?'activé':'coupé')+'</button></div></section>'
  +'<section class="glass"><h2>À propos</h2><p>QG — ton quartier général personnel. Version 1, décembre 2026. Un tableau de bord de poche, refait à ta main.</p>'
@@ -1083,6 +1086,7 @@ document.addEventListener('mousedown', function(e){ if(e.target && e.target.id==
 var lastDay=todayYMD();
 window.QG={parse:parsePhrase, state:function(){return S}};
 S=load(); save(); render();
+try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').catch(function(){}); } }catch(e){}
 document.addEventListener('visibilitychange', function(){
  if(!document.hidden){ var td=todayYMD(); if(td!==lastDay){ lastDay=td; render(); } }
 });
