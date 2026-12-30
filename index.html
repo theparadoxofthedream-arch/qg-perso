@@ -708,8 +708,8 @@ button,.nav-item,.tab{-webkit-user-select:none;user-select:none}
 .waternum{display:flex;align-items:baseline;gap:4px;line-height:1}
 .waternum b{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .waternum span{font-size:15px;color:var(--muted)}
-.watersub{font-size:12.5px;color:var(--muted);margin-top:5px}
-.waterbtns{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.watersub{font-size:12.5px;color:#b9cbe0;margin-top:5px}
+.waterbtns{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
 .wbtn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border-radius:99px;border:1px solid rgba(150,225,255,.26);background:rgba(80,170,255,.13);color:#e3f6ff;font-size:12.5px;cursor:pointer;font-family:inherit;transition:transform .15s,background .2s}
 .wbtn:hover{background:rgba(90,190,255,.22)}
 .wbtn:active{transform:scale(.94)}
@@ -868,7 +868,7 @@ function normalize(o){
  o=o||{}; o.v=1; o.tasks=Array.isArray(o.tasks)?o.tasks:[]; o.goals=Array.isArray(o.goals)?o.goals:[];
  o.habits=Array.isArray(o.habits)?o.habits:[]; o.notes=Array.isArray(o.notes)?o.notes:[];
  o.sessions=Array.isArray(o.sessions)?o.sessions:[]; o.prefs=o.prefs||{sound:true};
- if(!o.water || typeof o.water!=='object') o.water={date:'',cl:0}; if(typeof o.water.cl!=='number') o.water.cl=+o.water.cl||0; if(!o.water.date) o.water.date='';
+ if(!o.water || typeof o.water!=='object') o.water={date:'',cl:0}; if(typeof o.water.cl!=='number') o.water.cl=+o.water.cl||0; if(!o.water.date) o.water.date=''; if(o.demo && !o.water.date && !o.water.cl){ o.water={date:todayYMD(),cl:75}; }
  if(o.prefs.sound===undefined)o.prefs.sound=true;
  o.tasks.forEach(function(x){ if(x.time===undefined)x.time=''; if(Array.isArray(x.steps)){} });
  return o;
