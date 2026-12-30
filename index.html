@@ -29,7 +29,7 @@ input,textarea,select{font:inherit}
 a{color:inherit}
 
 #bg{position:fixed;inset:0;z-index:-2;background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.03)}
-#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,18,.26) 0%,rgba(4,8,18,.44) 38%,rgba(4,8,18,.82) 82%,#04070f 100%)}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,18,.08) 0%,rgba(4,8,18,.24) 40%,rgba(4,8,18,.62) 78%,rgba(4,7,15,.94) 100%)}
 #bg::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 520px at 72% 6%,rgba(168,196,255,.14),transparent 62%);pointer-events:none}
 
 /* ---------- coquille ---------- */
@@ -643,7 +643,7 @@ function kpiHTML(t){
  var d=parseYMD(t), y=d.getFullYear(), v4, l4;
  if(y<2027){ v4='J-'+Math.round((parseYMD('2027-01-01')-d)/86400000); l4='avant 2027'; }
  else { var doy=Math.floor((d-new Date(y,0,1))/86400000)+1; v4='Jour '+doy; l4='de '+y; }
- var k=[[done+' sur '+Math.max(tt.length,3),"aujourd'hui"],[''+dw,'choses faites cette semaine'],[st+(st>1?' jours':' jour'),'de série'],[v4,l4]];
+ var k=[[done+' sur '+Math.max(tt.length,3),"aujourd'hui"],[''+dw, dw>1?'choses faites cette semaine':'chose faite cette semaine'],[st+(st>1?' jours':' jour'),'de série'],[v4,l4]];
  return k.map(function(x){return '<div class="kpi"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');
 }
 
