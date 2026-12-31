@@ -1609,8 +1609,8 @@ function waterHTML(){
   +'<div class="waterinfo"><div class="waternum"><b id="waternum">'+cl+'</b><span>cl</span></div>'
   +'<div class="watersub">sur 2 L aujourd\'hui</div>'
   +'<div class="waterbtns">'
-  +'<button type="button" class="wbtn" data-act="water" data-cl="25">＋ 25 cl</button>'
-  +'<button type="button" class="wbtn" data-act="water" data-cl="50">＋ 50 cl</button>'
+  +'<button type="button" class="wbtn" data-act="water" data-cl="25">+ 25 cl</button>'
+  +'<button type="button" class="wbtn" data-act="water" data-cl="50">+ 50 cl</button>'
   +'<button type="button" class="wbtn ghost" data-act="water" data-cl="-1" aria-label="Vider le verre">'+ic('reset',14)+'</button>'
   +'</div></div></div></section>';
 }
@@ -1636,7 +1636,7 @@ function viewToday(){
  var motd=tasksOn(addDays(t,1)).length;
  var upcoming=0; for(var i=0;i<14;i++){upcoming+=tasksOn(addDays(t,i)).length}
  var goalInner=S.goals.length?('<div class="goalstrip">'+S.goals.map(goalCard).join('')+'</div>')
-  :'<div class="emptystrip"><span>Aucun objectif pour l\'instant.</span><button type="button" class="btn" data-act="newgoal">＋ Nouvel objectif</button></div>';
+  :'<div class="emptystrip"><span>Aucun objectif pour l\'instant.</span><button type="button" class="btn" data-act="newgoal">+ Nouvel objectif</button></div>';
  var strip=''; for(i=0;i<14;i++){strip+=dayChip(addDays(t,i))}
 
  return '<div class="dateline"><span>'+esc(dn)+'</span>'+(S.demo?'<button type="button" class="tagdemo" data-act="demo">Exemples</button>':'')+'</div>'
@@ -1651,7 +1651,7 @@ function viewToday(){
   + '<section class="glass card a-today">'
   + '<div class="card-h"><h2>Aujourd\'hui, trois choses</h2><span class="pill">'+done+' sur '+Math.max(tt.length,3)+'</span></div>'
   + '<div class="tasks">'+rows+'</div>'
-  + '<div class="addrow"><span class="plus">＋</span><input data-add="today" placeholder="Ajouter une chose…" aria-label="Ajouter une chose pour aujourd\'hui"></div>'
+  + '<div class="addrow"><span class="plus">+</span><input data-add="today" placeholder="Ajouter une chose…" aria-label="Ajouter une chose pour aujourd\'hui"></div>'
   + '</section>'
   + focusHTML()
   + cityHTML()
@@ -1683,7 +1683,7 @@ function viewWeek(){
   html+='<section class="wkc '+(d===t?'today':'')+' '+(d===selDate?'sel':'')+'">'
    +'<div class="wh"><span class="wd">'+DOW3[dd.getDay()]+'</span><span class="dn">'+dd.getDate()+'</span><span class="dm">'+MDS_S[dd.getMonth()]+'</span></div>'
    +'<div class="tasks">'+(list.length?list.map(taskRow).join(''):'')+'</div>'
-   +'<div class="addrow"><input data-add="day" data-date="'+d+'" placeholder="＋ chose" aria-label="Ajouter une chose le '+d+'"></div>'
+   +'<div class="addrow"><input data-add="day" data-date="'+d+'" placeholder="+ chose" aria-label="Ajouter une chose le '+d+'"></div>'
    +'</section>';
  });
  return html+'</div>';
@@ -1704,14 +1704,14 @@ function goalFull(g){
   +'<button type="button" class="iconlink" data-act="delgoal" data-id="'+g.id+'" aria-label="Supprimer l\'objectif">'+ic('trash',15)+'</button></div>'
   +'<div class="gmeta"><span>'+d+'/'+n+' étape'+(n>1?'s':'')+'</span><div class="bar"><i style="width:'+p+'%"></i></div><b>'+p+'%</b></div>'
   +'<div class="steps">'+(steps||'<div class="empty">Découpe cet objectif en petites étapes.</div>')+'</div>'
-  +'<div class="addrow"><span class="plus">＋</span><input data-add="step" data-g="'+g.id+'" placeholder="Ajouter une étape…" aria-label="Ajouter une étape"></div>'
+  +'<div class="addrow"><span class="plus">+</span><input data-add="step" data-g="'+g.id+'" placeholder="Ajouter une étape…" aria-label="Ajouter une étape"></div>'
   +'</section>';
 }
 function viewGoals(){
  var cards=S.goals.map(goalFull).join('');
  return '<div class="page-head"><div><h1>Objectifs</h1><p>Ce que tu veux accomplir en 2027, découpé en petites étapes.</p></div>'
-  +'<button type="button" class="btn primary" data-act="newgoal">＋ Nouvel objectif</button></div>'
-  +'<div class="goals-grid">'+cards+'<button type="button" class="newcard" data-act="newgoal">＋ Nouvel objectif</button></div>';
+  +'<button type="button" class="btn primary" data-act="newgoal">+ Nouvel objectif</button></div>'
+  +'<div class="goals-grid">'+cards+'<button type="button" class="newcard" data-act="newgoal">+ Nouvel objectif</button></div>';
 }
 
 /* ===================== vue : habitudes ===================== */
@@ -1739,7 +1739,7 @@ function viewHabits(){
  return '<div class="page-head"><div><h1>Habitudes</h1><p>Une petite case par jour. La série se compte en jours d\'affilée.</p></div></div>'
   +'<div class="glass card"><div class="habwrap"><div class="habgrid">'+head+rows+'</div></div>'
   +'<div class="hablist">'+mrows+'</div>'
-  +'<div class="hab-add"><span class="plus">＋</span><input id="habnew" placeholder="Nouvelle habitude…" aria-label="Nouvelle habitude" maxlength="60"><button type="button" class="btn" data-act="habadd">Ajouter</button></div>'
+  +'<div class="hab-add"><span class="plus">+</span><input id="habnew" placeholder="Nouvelle habitude…" aria-label="Nouvelle habitude" maxlength="60"><button type="button" class="btn" data-act="habadd">Ajouter</button></div>'
   +'</div>';
 }
 
@@ -1760,9 +1760,9 @@ function noteCard(n){
   +'</article>';
 }
 function viewNotes(){
- var cards=S.notes.length?S.notes.map(noteCard).join(''):'<button type="button" class="newcard" data-act="newnote">＋ Écris ta première note</button>';
+ var cards=S.notes.length?S.notes.map(noteCard).join(''):'<button type="button" class="newcard" data-act="newnote">+ Écris ta première note</button>';
  return '<div class="page-head"><div><h1>Notes</h1><p>Tout ce que tu veux garder sous la main.</p></div>'
-  +'<button type="button" class="btn primary" data-act="newnote">＋ Nouvelle note</button></div>'
+  +'<button type="button" class="btn primary" data-act="newnote">+ Nouvelle note</button></div>'
   +'<div class="notes">'+cards+'</div>';
 }
 
@@ -2219,7 +2219,7 @@ function ensureLinkCat(name){
  if(!S.linkCats) S.linkCats=[];
  S.linkCats.push(cc); save(); return cc;
 }
-function linkCatOptionsHTML(){ return '<option value="">Auto</option>'+LINKCATS.slice(1).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>';}).join('')+customCats().map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('')+'<option value="__new">＋ Nouvelle catégorie…</option>'; }
+function linkCatOptionsHTML(){ return '<option value="">Auto</option>'+LINKCATS.slice(1).map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>';}).join('')+customCats().map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('')+'<option value="__new">+ Nouvelle catégorie…</option>'; }
 function paintLinkCatSelect(){ var sel=$('#linkcat'); if(!sel) return; var cur=sel.value||''; sel.innerHTML=linkCatOptionsHTML(); if(cur && cur!=='__new'){ sel.value=cur; if(sel.value!==cur) sel.value=''; } }
 function deleteLinkCat(id){ var c=findLinkCat(id); if(!c) return; S.linkCats=customCats().filter(function(x){return x.id!==id}); (S.links||[]).forEach(function(l){ if(l.cat===id) l.cat='autre'; }); if(storageFilter===id) storageFilter='all'; save(); paintLinkCatSelect(); paintStorageList(); openCatsModal(); toast('Catégorie supprimée.'); }
 function normalizeLinkUrl(v){
