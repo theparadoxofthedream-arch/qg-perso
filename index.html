@@ -994,7 +994,6 @@ button,.nav-item,.tab{-webkit-user-select:none;user-select:none}
 .bub.pop i{transform:scale(.68);opacity:.28;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.1),rgba(25,70,120,.09));box-shadow:inset 0 2px 7px rgba(0,0,0,.4);transition:transform .18s ease-out,opacity .22s}
 .bub.pop i:after{opacity:0}
 .calmfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-.calmcanvas{width:100%;height:230px;display:block;border-radius:16px;border:1px solid rgba(150,220,255,.18);background:radial-gradient(circle at 30% 20%,rgba(38,70,130,.35),rgba(5,12,26,.72) 60%);touch-action:none;margin:2px 0 10px;cursor:crosshair}
 .anchorbox{display:flex;flex-direction:column;gap:8px;min-height:230px;justify-content:center}
 .anchorstep{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .anchorbox h3{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.02em}
@@ -1036,7 +1035,9 @@ button,.nav-item,.tab{-webkit-user-select:none;user-select:none}
 .lfield input:focus,.lfield select:focus,#linksearch:focus{border-color:rgba(255,197,104,.55);box-shadow:0 0 0 3px rgba(255,197,104,.1)}
 .lfield select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23aab4c8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .lrow2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
-.storeadd{min-height:48px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:2px}
+.storeadd{min-height:48px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:2px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.16);color:var(--ink);font-weight:600;box-shadow:none}
+.storeadd:hover{background:rgba(255,255,255,.11)}
+.storeadd:active{background:rgba(255,255,255,.14);transform:scale(.995)}
 .storetools{margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
 #linksearch{width:100%;box-sizing:border-box;min-height:46px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--ink);padding:11px 14px;font-size:16px;outline:none;font-family:inherit}
 #linksearch::placeholder{color:rgba(255,255,255,.38)}
@@ -2200,12 +2201,10 @@ function viewCalm(){
  +'<div class="calm-grid">'
  +'<section class="glass calmcard"><h2>Respirer</h2><div class="breathstage'+(calm.breathOn?' on':'')+'" id="breathstage"><div class="breathorb"><i></i></div><div class="breathlabel" id="breathlabel">'+(calm.breathOn?'Inspire…':'Prêt ?')+'</div></div><button type="button" class="btn" id="breathbtn" data-act="breathtoggle">'+(calm.breathOn?'Mettre en pause':'Commencer')+'</button><p class="hint">Inspire 4 s, retiens 4 s, expire 6 s. Recommence doucement.</p></section>'
  +'<section class="glass calmcard"><h2>Bulles à éclater</h2><div class="bubwrap" id="bubwrap">'+bub+'</div><div class="calmfoot"><span id="bubcount">'+calm.bubCount+' éclatée'+(calm.bubCount>1?'s':'')+'</span><button type="button" class="btn ghost" data-act="bubrefill">Tout regonfler</button></div></section>'
- +'<section class="glass calmcard"><h2>Dessin de lumière</h2><canvas id="calmcanvas" class="calmcanvas" aria-label="Zone de dessin lumineux"></canvas><div class="calmfoot"><span>Pose ton doigt et laisse une traînée.</span><button type="button" class="btn ghost" data-act="calmclear">Effacer</button></div></section>'
  +'<section class="glass calmcard"><h2>Ancrage 5-4-3-2-1</h2><div id="anchorbox">'+anchorInner()+'</div></section>'
  +'</div>';
 }
 function calmEnter(){
- requestAnimationFrame(initCalmCanvas);
  if(calm.breathOn && !calm.breathTimer) startBreathTicker();
 }
 function startBreathTicker(){
@@ -2218,19 +2217,6 @@ function toggleBreath(){
  if(calm.breathOn){ calm.breathStart=Date.now(); if(stage) stage.classList.add('on'); if(btn) btn.textContent='Mettre en pause'; startBreathTicker(); }
  else { if(stage) stage.classList.remove('on'); if(btn) btn.textContent='Commencer'; clearInterval(calm.breathTimer); calm.breathTimer=null; var lab=$('#breathlabel'); if(lab) lab.textContent='Prêt ?'; }
 }
-function initCalmCanvas(){
- var cv=$('#calmcanvas'); if(!cv || cv._init) return; cv._init=true;
- function size(){ var r=cv.getBoundingClientRect(); var w=Math.max(260,r.width), h=Math.max(180,r.height||230); var dpr=Math.min(2,window.devicePixelRatio||1); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineCap='round'; ctx.lineJoin='round'; cv._w=w; cv._h=h; cv._ctx=ctx; cv._dpr=dpr; }
- size();
- var drawing=false, last=null, hue=190;
- function pos(e){ var r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
- cv.addEventListener('pointerdown',function(e){ e.preventDefault(); drawing=true; try{cv.setPointerCapture(e.pointerId)}catch(err){} last=pos(e); hue=(hue+41)%360; var ctx=cv._ctx; ctx.shadowBlur=22; ctx.shadowColor='hsla('+hue+',95%,70%,.82)'; ctx.fillStyle='hsla('+hue+',95%,82%,.9)'; ctx.beginPath(); ctx.arc(last.x,last.y,2.6,0,6.283); ctx.fill(); });
- cv.addEventListener('pointermove',function(e){ if(!drawing) return; e.preventDefault(); var p=pos(e), ctx=cv._ctx; ctx.shadowBlur=18; ctx.shadowColor='hsla('+hue+',95%,70%,.78)'; ctx.strokeStyle='hsla('+hue+',95%,76%,.84)'; ctx.lineWidth=4.2+Math.sin(Date.now()/180)*1.3; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
- function end(){ drawing=false; last=null; if(cv._ctx) cv._ctx.shadowBlur=0; }
- cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); cv.addEventListener('pointerleave',function(){ if(drawing){ drawing=false; last=null; if(cv._ctx) cv._ctx.shadowBlur=0; } });
-}
-function clearCalmCanvas(){ var cv=$('#calmcanvas'); if(cv&&cv._ctx) cv._ctx.clearRect(0,0,cv._w,cv._h); }
-
 /* ===================== rangement de liens utiles ===================== */
 var storageFilter='all', storageQuery='';
 var LINKCATS=[['all','Tout'],['youtube','YouTube'],['site','Site'],['outil','Outil'],['musique','Musique'],['autre','Autre']];
@@ -2322,7 +2308,7 @@ function viewStorage(){
  +'<div class="lfield"><label for="linkcat">Catégorie</label><select id="linkcat">'+linkCatOptionsHTML()+'</select></div></div>'
  +'<div class="lfield newcatfield" id="newcatwrap" hidden><label for="linknewcat">Nom de la nouvelle catégorie</label><input id="linknewcat" maxlength="26" placeholder="Ex. Cuisine, Cadeaux, À lire…" autocomplete="off"></div>'
  +'<div class="lfield"><label for="linknote">Petit commentaire (optionnel)</label><input id="linknote" maxlength="180" placeholder="À quoi ça sert ?"></div>'
- +'<button type="submit" class="btn primary storeadd">'+ic('folder',16)+' Ranger ce lien</button></form></section>'
+ +'<button type="submit" class="btn storeadd">'+ic('folder',16)+' Ranger ce lien</button></form></section>'
  +'<div class="storetools"><input id="linksearch" type="search" placeholder="Rechercher dans mon rangement…" aria-label="Rechercher dans le rangement" value="'+esc(storageQuery)+'"><div class="linkchips" id="linkchips">'+storageChipsHTML()+'</div></div>'
  +'<div id="linklist" class="linklist">'+storageListHTML()+'</div>';
 }
@@ -2429,7 +2415,6 @@ document.addEventListener('click', function(e){
   case 'breathtoggle': { toggleBreath(); break; }
   case 'bubble': { if(el.classList.contains('pop')) break; el.classList.add('pop'); calm.bubCount++; var bc=$('#bubcount'); if(bc) bc.textContent=calm.bubCount+' éclatée'+(calm.bubCount>1?'s':''); faPop(); buzz(8); break; }
   case 'bubrefill': { $$('.bub').forEach(function(x){x.classList.remove('pop')}); calm.bubCount=0; var bc2=$('#bubcount'); if(bc2) bc2.textContent='0 éclatée'; toast('Bulles regonflées.'); break; }
-  case 'calmclear': { clearCalmCanvas(); break; }
   case 'anchornext': { if(calm.anchorStep<ANCHORS.length) calm.anchorStep++; var ab=$('#anchorbox'); if(ab) ab.innerHTML=anchorInner(); break; }
   case 'anchorreset': { calm.anchorStep=0; var ab2=$('#anchorbox'); if(ab2) ab2.innerHTML=anchorInner(); break; }
   case 'export': { doExport(); break; }
