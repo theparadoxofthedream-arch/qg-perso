@@ -1759,9 +1759,33 @@ function paintWater(){
  clearTimeout(paintWater._t);
  paintWater._t=setTimeout(function(){ var c=document.getElementById('watercard'); if(c) c.classList.remove('splash'); },1250);
 }
+/* ===================== accueil : un petit mot qui change avec l'heure ===================== */
+var GREET_WORDS={
+ nuit:["Encore debout ?","La nuit est à toi","Il se fait tard…","Le calme de la nuit","Tu veilles tard","Douce nuit"],
+ aube:["Déjà levé ?","L'aube t'appartient","Tôt levé, bien joué","Le jour se lève","Le monde dort encore","Premier café ?"],
+ matin:["Belle matinée en vue","Le matin est à toi","On attaque la journée ?","Bien réveillé ?","Une chose à la fois","Nouvelle page blanche","Ça commence bien","Café et on y va ?"],
+ midi:["Midi déjà","Pause de midi ?","On souffle un peu ?","Bel après-midi en vue","L'après-midi commence"],
+ apresmidi:["L'après-midi file","On coche une chose ?","C'est le bon moment","Encore un effort ?","Une chose après l'autre","Ça avance ?"],
+ soir:["Belle soirée à toi","La journée se pose","On débrieffe la journée ?","Bien joué aujourd'hui","Place à la soirée","Tu l'as mérité"],
+ fin:["La nuit tombe","Dernière ligne droite ?","Une dernière chose ?","La journée est finie","Repose-toi bien","Bientôt au lit ?"]
+};
+var _greetPick=null;
+function greetSlot(h){ if(h<5) return 'nuit'; if(h<8) return 'aube'; if(h<12) return 'matin'; if(h<14) return 'midi'; if(h<18) return 'apresmidi'; if(h<22) return 'soir'; return 'fin'; }
+function greetLine(){
+ var now=new Date(), slot=greetSlot(now.getHours()), key=ymd(now)+'|'+slot;
+ if(_greetPick && _greetPick.key===key) return _greetPick.text;
+ var list=GREET_WORDS[slot]||["Bonjour"], i=Math.floor(Math.random()*list.length);
+ try{
+  var lk='qg_greet_last_'+slot, last=parseInt(localStorage.getItem(lk),10);
+  if(list.length>1 && i===last){ i=(i+1+Math.floor(Math.random()*(list.length-1)))%list.length; }
+  localStorage.setItem(lk,String(i));
+ }catch(e){}
+ _greetPick={key:key,text:list[i]};
+ return list[i];
+}
 function viewToday(){
  var t=todayYMD(), now=new Date(), h=now.getHours();
- var hello=h<5?'Bonne nuit':(h<12?'Bonjour':(h<18?'Bon après-midi':'Bonsoir'));
+ var hello=greetLine();
  var dn=frLong(t)+' '+now.getFullYear();
  var tt=tasksOn(t), done=0; tt.forEach(function(x){if(x.done)done++});
  var rows=tt.length?tt.map(taskRow).join(''):'<div class="empty">Écris la première chose dans la barre du haut.</div>';
@@ -1772,7 +1796,7 @@ function viewToday(){
  var strip=''; for(i=0;i<14;i++){strip+=dayChip(addDays(t,i))}
 
  return '<div class="dateline"><span>'+esc(dn)+'</span>'+(S.demo?'<button type="button" class="tagdemo" data-act="demo">Exemples</button>':'')+'</div>'
-  + '<h1 class="greet">'+hello+'<span class="dot">.</span></h1>'
+  + '<h1 class="greet">'+esc(hello)+(/[?…!]$/.test(hello)?'':'<span class="dot">.</span>')+'</h1>'
   + '<div class="capture"><div class="cap-box">'
   + '<input id="phrase" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Ta journée en une phrase…" aria-label="Dis ta journée en une phrase">'
   + '<button type="button" class="micbtn" id="micbtn" data-act="mic" aria-label="Dicter">'+ic('mic',20)+'</button>'
