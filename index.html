@@ -2182,7 +2182,7 @@ function storageListHTML(){
 function storageChipsHTML(){
  var counts={all:(S.links||[]).length};
  (S.links||[]).forEach(function(l){ counts[l.cat]=(counts[l.cat]||0)+1; });
- return LINKCATS.map(function(c){ return '<button type="button" class="linkchip'+(storageFilter===c[0]?' on':'')+'" data-act="linkfilter" data-cat="'+c[0]+'">'+c[1]+' <b>'+(counts[c[0]]||0)+'</b></button>'; }).join('');
+ return LINKCATS.map(function(c){ return '<button type="button" class="linkchip'+(storageFilter===c[0]?' on':'')+'" data-act="linkfilter" data-lcat="'+c[0]+'">'+c[1]+' <b>'+(counts[c[0]]||0)+'</b></button>'; }).join('');
 }
 function paintStorageList(){
  var list=$('#linklist'); if(list) list.innerHTML=storageListHTML();
@@ -2274,7 +2274,7 @@ document.addEventListener('click', function(e){
   case 'delhabit': { S.habits=S.habits.filter(function(x){return x.id!==id}); save(); render(); break; }
   case 'newnote': { var nn={id:'n'+uid(),title:'',body:'',updated:Date.now()}; S.notes.unshift(nn); save(); render(); setTimeout(function(){ var x=document.querySelector('[data-notetitle="'+nn.id+'"]'); if(x) x.focus(); },40); break; }
   case 'delnote': { S.notes=S.notes.filter(function(x){return x.id!==id}); save(); render(); break; }
-  case 'linkfilter': { storageFilter=el.getAttribute('data-cat')||'all'; paintStorageList(); break; }
+  case 'linkfilter': { storageFilter=el.getAttribute('data-lcat')||'all'; paintStorageList(); break; }
   case 'linkdel': { S.links=(S.links||[]).filter(function(l){return l.id!==id}); save(); paintStorageList(); toast('Lien retiré.'); break; }
   case 'linkcopy': { var lk=findLink(id); if(lk){ var doneCopy=function(){toast('Lien copié.');}; try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lk.url).then(doneCopy).catch(function(){toast(lk.url)}); } else { toast(lk.url); } }catch(e){ toast(lk.url); } } break; }
   case 'sound': { S.prefs.sound=!S.prefs.sound; save(); render(); toast(S.prefs.sound?'Son activé':'Son coupé'); break; }
