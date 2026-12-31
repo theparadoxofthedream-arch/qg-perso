@@ -1,4 +1,4 @@
-const CACHE = 'qg-v18';
+const CACHE = 'qg-v19';
 const CORE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-512-maskable.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
