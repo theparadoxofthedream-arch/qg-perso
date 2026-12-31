@@ -1829,6 +1829,7 @@ function viewSettings(){
  +'<section class="glass"><h2>À propos</h2><p>QG — ton quartier général personnel. Version 2, décembre 2026. Un tableau de bord de poche, refait à ta main.</p>'
  +'<div class="kv"><span>Contenu</span><b>'+S.tasks.length+' choses · '+S.goals.length+' objectifs · '+S.habits.length+' habitudes · '+S.notes.length+' notes</b></div>'
  +'<div class="kv"><span>Mode exemple</span><b>'+(S.demo?'activé':'désactivé')+'</b></div>'
+ + (S.demo?'<div class="row"><button type="button" class="btn" data-act="demodisable">Désactiver le mode exemple</button></div>':'<p class="hint">Le mode exemple est désactivé : tout ce qui est là est à toi.</p>')
  +'</section></div>';
 }
 
@@ -1887,6 +1888,7 @@ function findGoal(id){for(var i=0;i<S.goals.length;i++)if(S.goals[i].id===id)ret
 function findHabit(id){for(var i=0;i<S.habits.length;i++)if(S.habits[i].id===id)return S.habits[i];return null}
 function findNote(id){for(var i=0;i<S.notes.length;i++)if(S.notes[i].id===id)return S.notes[i];return null}
 function startClean(){ S=fresh(); save(); closeModal(); render(); toast('C\'est vidé. À toi de jouer.'); }
+function disableDemo(){ S.demo=false; save(); closeModal(); render(); toast('Mode exemple désactivé.'); }
 
 /* ===================== rendu ===================== */
 function loopCity(sc){ if(!sc) return; var P=1280; if(sc.scrollWidth < P*3-10) return; var s=sc.scrollLeft; if(s < P*0.5) sc.scrollLeft = s + P; else if(s > P*2) sc.scrollLeft = s - P; }
@@ -1975,8 +1977,11 @@ function openGoalModal(){
  setTimeout(function(){ var x=$('#gtitle'); if(x) x.focus(); },30);
 }
 function openDemoModal(){
- openModal('<div class="sheet"><h3>Mode exemple</h3><p class="sub">Les chiffres, les choses et les notes à l\'écran sont des exemples pour montrer l\'application. Rien n\'est réel.</p>'
- +'<div class="row"><button type="button" class="btn ghost" data-act="closemodal">Continuer la visite</button><button type="button" class="btn primary" data-act="wipeyes">Partir de zéro</button></div></div>');
+ openModal('<div class="sheet"><h3>Mode exemple</h3><p class="sub">Les chiffres, les choses et les notes à l’écran sont des exemples pour montrer l’application. Rien n’est réel.</p>'
+ +'<p class="sub">Tu peux désactiver le mode exemple sans rien perdre : tout ce qui est affiché reste, et le bouton « Exemples » disparaît.</p>'
+ +'<div class="row"><button type="button" class="btn primary" data-act="demodisable">Désactiver le mode exemple</button></div>'
+ +'<div class="row" style="margin-top:8px"><button type="button" class="btn ghost" data-act="closemodal">Continuer la visite</button></div>'
+ +'<div class="row" style="margin-top:4px"><button type="button" class="btn ghost" data-act="wipeyes">Tout effacer et repartir de zéro</button></div></div>');
 }
 function openWipeModal(){
  openModal('<div class="sheet"><h3>Tout effacer ?</h3><p class="sub">Ça supprime toutes tes choses, objectifs, habitudes, notes et sessions sur cet appareil. C\'est définitif.</p>'
@@ -2380,6 +2385,7 @@ document.addEventListener('click', function(e){
   case 'newgoal': { openGoalModal(); break; }
   case 'closemodal': { closeModal(); break; }
   case 'demo': { openDemoModal(); break; }
+  case 'demodisable': { disableDemo(); break; }
   case 'wipe': { openWipeModal(); break; }
   case 'wipeyes': { startClean(); break; }
   case 'capclear': { var pi=$('#phrase'); if(pi){ pi.value=''; updateParsed(); pi.focus(); } break; }
